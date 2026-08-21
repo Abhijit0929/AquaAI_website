@@ -1,0 +1,1556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>AquaAI — Every Drop Intelligently Saved.</title>
+<meta name="description" content="AquaAI is an AI-powered smart water dispensing system for colleges, campuses and high-footfall spaces — predictive maintenance, a precision 20-second dispensing loop, and up to 60% water savings." />
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#F7FBFE;
+    --bg-soft:#EFF7FB;
+    --panel:#FFFFFF;
+    --ink:#071A2B;
+    --ink-soft:#4C6579;
+    --ink-faint:#8199AA;
+    --navy:#0A2A4A;
+    --navy-deep:#061627;
+    --aqua:#12B7D6;
+    --aqua-soft:#8FE1EF;
+    --blue:#2F6FED;
+    --line:rgba(10,42,74,0.10);
+    --line-strong:rgba(10,42,74,0.16);
+    --glass:rgba(255,255,255,0.62);
+    --shadow-sm:0 2px 10px rgba(9,35,64,0.06);
+    --shadow-md:0 14px 40px rgba(9,35,64,0.10);
+    --shadow-lg:0 30px 80px rgba(9,35,64,0.14);
+    --radius:22px;
+    --radius-sm:14px;
+    --ease:cubic-bezier(.22,.9,.28,1);
+    --disp:'Space Grotesk', 'Inter', sans-serif;
+    --body:'Inter', sans-serif;
+    --mono:'IBM Plex Mono', monospace;
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important; scroll-behavior:auto !important;}
+  }
+
+  body{
+    font-family:var(--body);
+    color:var(--ink);
+    background:var(--bg);
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+    text-rendering:optimizeLegibility;
+  }
+
+  ::selection{ background:var(--aqua); color:#fff; }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  img,canvas{ display:block; max-width:100%; }
+
+  .wrap{ max-width:1280px; margin:0 auto; padding:0 clamp(20px,5vw,56px); }
+
+  :focus-visible{ outline:2px solid var(--blue); outline-offset:3px; border-radius:4px; }
+
+  /* ---------- Typography ---------- */
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--aqua);
+    font-weight:500;
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px; height:7px; border-radius:50%;
+    background:var(--aqua);
+    box-shadow:0 0 0 4px rgba(18,183,214,0.16);
+  }
+  h1,h2,h3,h4{
+    font-family:var(--disp);
+    font-weight:600;
+    color:var(--navy-deep);
+    letter-spacing:-0.02em;
+    line-height:1.05;
+  }
+  .h1{ font-size:clamp(2.6rem, 6.6vw, 5.6rem); }
+  .h2{ font-size:clamp(2rem, 4.2vw, 3.4rem); line-height:1.08; }
+  .h3{ font-size:clamp(1.35rem, 2.2vw, 1.7rem); }
+  p.lead{ font-size:clamp(1.02rem,1.6vw,1.2rem); color:var(--ink-soft); line-height:1.65; max-width:640px; }
+  .muted{ color:var(--ink-soft); }
+  .mono{ font-family:var(--mono); }
+
+  .section{ padding:clamp(72px,10vw,140px) 0; position:relative; }
+  .section-head{ max-width:680px; margin-bottom:clamp(36px,6vw,64px); }
+  .section-head .eyebrow{ margin-bottom:16px; }
+  .section-head p{ margin-top:14px; }
+  .divider{ height:1px; background:var(--line); border:0; }
+
+  /* ---------- Buttons ---------- */
+  .btn{
+    display:inline-flex; align-items:center; justify-content:center; gap:10px;
+    padding:14px 26px; border-radius:100px;
+    font-weight:600; font-size:14.5px; letter-spacing:0.01em;
+    border:1px solid transparent;
+    transition:transform .45s var(--ease), box-shadow .45s var(--ease), background .3s ease, color .3s ease, border-color .3s ease;
+    white-space:nowrap;
+  }
+  .btn:hover{ transform:translateY(-2px); }
+  .btn-primary{ background:var(--navy-deep); color:#fff; box-shadow:0 10px 26px rgba(6,22,39,0.22); }
+  .btn-primary:hover{ background:var(--navy); box-shadow:0 16px 34px rgba(6,22,39,0.28); }
+  .btn-ghost{ background:transparent; color:var(--navy-deep); border-color:var(--line-strong); }
+  .btn-ghost:hover{ border-color:var(--navy-deep); background:rgba(10,42,74,0.04); }
+  .btn-arrow{ transition:transform .4s var(--ease); }
+  .btn:hover .btn-arrow{ transform:translateX(4px); }
+  .btn-sm{ padding:10px 18px; font-size:13px; }
+
+  /* ---------- Reveal ---------- */
+  .reveal{ opacity:0; transform:translateY(26px); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal.in{ opacity:1; transform:translateY(0); }
+  .reveal-scale{ opacity:0; transform:scale(.94); transition:opacity .9s var(--ease), transform .9s var(--ease); }
+  .reveal-scale.in{ opacity:1; transform:scale(1); }
+  .stagger > *{ transition-delay:calc(var(--i,0) * 90ms); }
+
+  /* ---------- Loader ---------- */
+  #loader{
+    position:fixed; inset:0; z-index:9999;
+    background:var(--navy-deep);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    transition:opacity .9s var(--ease), visibility .9s var(--ease);
+  }
+  #loader.hide{ opacity:0; visibility:hidden; pointer-events:none; }
+  .loader-mark{ font-family:var(--disp); font-weight:600; font-size:15px; letter-spacing:0.3em; color:#eaf7fb; margin-bottom:26px; }
+  .loader-bar{ width:220px; height:2px; background:rgba(255,255,255,0.14); border-radius:2px; overflow:hidden; }
+  .loader-fill{ height:100%; width:0%; background:linear-gradient(90deg,var(--aqua),var(--blue)); transition:width .25s ease; }
+  .loader-pct{ font-family:var(--mono); font-size:12px; color:rgba(234,247,251,0.55); margin-top:14px; letter-spacing:0.05em; }
+
+  /* ---------- Navbar ---------- */
+  header.nav{
+    position:fixed; top:0; left:0; right:0; z-index:500;
+    padding:20px 0;
+    transition:padding .4s var(--ease), background .4s var(--ease), box-shadow .4s var(--ease), border-color .4s ease;
+    border-bottom:1px solid transparent;
+  }
+  header.nav.scrolled{
+    padding:13px 0;
+    background:rgba(247,251,254,0.72);
+    backdrop-filter:blur(14px) saturate(160%);
+    -webkit-backdrop-filter:blur(14px) saturate(160%);
+    border-bottom:1px solid var(--line);
+    box-shadow:0 4px 24px rgba(9,35,64,0.05);
+  }
+  .nav-inner{ display:flex; align-items:center; justify-content:space-between; gap:24px; }
+  .logo{ display:flex; align-items:center; gap:10px; font-family:var(--disp); font-weight:600; font-size:19px; color:var(--navy-deep); letter-spacing:-0.01em; }
+  .logo-mark{ width:30px; height:30px; border-radius:9px; background:linear-gradient(155deg,var(--aqua),var(--blue)); position:relative; flex:none; }
+  .logo-mark::after{ content:""; position:absolute; inset:0; border-radius:9px; background:radial-gradient(circle at 32% 26%, rgba(255,255,255,0.65), transparent 55%); }
+  .nav-links{ display:flex; align-items:center; gap:2px; }
+  .nav-links a{
+    padding:9px 15px; border-radius:100px; font-size:14px; font-weight:500; color:var(--ink-soft);
+    transition:color .3s ease, background .3s ease;
+    position:relative;
+  }
+  .nav-links a:hover, .nav-links a.active{ color:var(--navy-deep); background:rgba(10,42,74,0.045); }
+  .nav-right{ display:flex; align-items:center; gap:14px; }
+  .nav-cta{ display:inline-flex; }
+  .burger{ display:none; width:40px; height:40px; border-radius:10px; border:1px solid var(--line-strong); background:#fff; align-items:center; justify-content:center; flex-direction:column; gap:4px; }
+  .burger span{ width:16px; height:1.6px; background:var(--navy-deep); border-radius:2px; transition:transform .35s var(--ease), opacity .35s ease; }
+  .burger.open span:nth-child(1){ transform:translateY(5.6px) rotate(45deg); }
+  .burger.open span:nth-child(2){ opacity:0; }
+  .burger.open span:nth-child(3){ transform:translateY(-5.6px) rotate(-45deg); }
+
+  .mobile-menu{
+    position:fixed; inset:0; z-index:490; background:var(--bg);
+    display:flex; flex-direction:column; padding:96px 28px 40px;
+    transform:translateY(-8px); opacity:0; visibility:hidden;
+    transition:opacity .4s var(--ease), transform .4s var(--ease), visibility .4s;
+  }
+  .mobile-menu.open{ opacity:1; transform:translateY(0); visibility:visible; }
+  .mobile-menu a{ font-family:var(--disp); font-size:28px; font-weight:600; padding:14px 0; border-bottom:1px solid var(--line); color:var(--navy-deep); }
+  .mobile-menu .btn{ margin-top:26px; align-self:flex-start; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative; min-height:100svh; display:flex; align-items:center;
+    padding-top:120px; padding-bottom:60px;
+    background:
+      radial-gradient(1100px 620px at 82% 8%, rgba(18,183,214,0.14), transparent 60%),
+      radial-gradient(900px 600px at 8% 92%, rgba(47,111,237,0.09), transparent 60%),
+      var(--bg);
+    overflow:hidden;
+  }
+  .hero-grid{
+    position:absolute; inset:0;
+    background-image:
+      linear-gradient(to right, rgba(10,42,74,0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(10,42,74,0.045) 1px, transparent 1px);
+    background-size:64px 64px;
+    mask-image:radial-gradient(1100px 620px at 68% 30%, black, transparent 78%);
+    pointer-events:none;
+  }
+  .hero-inner{ position:relative; z-index:2; display:grid; grid-template-columns:1.05fr 1fr; gap:20px; align-items:center; width:100%; }
+  .hero-copy .eyebrow{ margin-bottom:22px; }
+  .hero-copy h1{ margin-bottom:22px; }
+  .hero-copy h1 em{ font-style:normal; background:linear-gradient(100deg,var(--navy-deep) 30%, var(--aqua) 78%, var(--blue) 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .hero-actions{ display:flex; align-items:center; gap:16px; margin-top:36px; flex-wrap:wrap; }
+  .hero-meta{ display:flex; gap:28px; margin-top:52px; flex-wrap:wrap; }
+  .hero-meta div{ display:flex; flex-direction:column; gap:4px; }
+  .hero-meta .num{ font-family:var(--mono); font-size:22px; font-weight:500; color:var(--navy-deep); }
+  .hero-meta .lbl{ font-size:12px; color:var(--ink-faint); letter-spacing:0.03em; }
+
+  .hero-stage{ position:relative; height:clamp(400px,52vw,620px); }
+  .hero-canvas-wrap{ position:absolute; inset:-8% -6%; cursor:grab; touch-action:none; }
+  .hero-canvas-wrap:active{ cursor:grabbing; }
+  .hero-canvas-wrap canvas{ width:100%; height:100%; }
+  .stage-glow{
+    position:absolute; inset:6%; border-radius:50%;
+    background:radial-gradient(circle, rgba(18,183,214,0.18), transparent 68%);
+    filter:blur(6px); pointer-events:none;
+  }
+  .float-card{
+    position:absolute; padding:13px 16px; border-radius:16px;
+    background:var(--glass); backdrop-filter:blur(16px) saturate(180%); -webkit-backdrop-filter:blur(16px) saturate(180%);
+    border:1px solid rgba(255,255,255,0.7);
+    box-shadow:var(--shadow-md);
+    display:flex; flex-direction:column; gap:2px;
+    animation:bob 6s ease-in-out infinite;
+  }
+  .float-card .lbl{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.08em; color:var(--ink-faint); text-transform:uppercase; }
+  .float-card .val{ font-family:var(--disp); font-size:21px; font-weight:600; color:var(--navy-deep); }
+  .float-card .val small{ font-size:11px; color:var(--ink-faint); font-weight:500; }
+  .fc-1{ top:6%; left:-2%; animation-delay:0s; }
+  .fc-2{ bottom:20%; right:-4%; animation-delay:1.4s; }
+  .fc-3{ bottom:3%; left:8%; animation-delay:2.8s; }
+  @keyframes bob{ 0%,100%{ transform:translateY(0);} 50%{ transform:translateY(-10px);} }
+
+  .hero-drag-hint{ position:absolute; bottom:2%; left:50%; transform:translateX(-50%); display:flex; align-items:center; gap:8px; font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.06em; white-space:nowrap; }
+  .hero-drag-hint svg{ width:14px; height:14px; }
+
+  .scroll-cue{ position:absolute; bottom:28px; left:clamp(20px,5vw,56px); display:flex; align-items:center; gap:10px; z-index:3; }
+  .scroll-cue .line{ width:1px; height:34px; background:linear-gradient(to bottom, var(--ink-faint), transparent); position:relative; overflow:hidden; }
+  .scroll-cue .line::after{ content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:var(--aqua); animation:scrolldrop 2.2s ease-in-out infinite; }
+  @keyframes scrolldrop{ 0%{ top:-100%; } 60%,100%{ top:100%; } }
+  .scroll-cue span{ font-family:var(--mono); font-size:11px; color:var(--ink-faint); letter-spacing:0.08em; text-transform:uppercase; writing-mode:vertical-rl; }
+
+  @media (max-width:980px){
+    .hero-inner{ grid-template-columns:1fr; }
+    .hero-stage{ order:-1; height:340px; margin-bottom:12px; }
+    .hero-meta{ gap:22px; }
+    .fc-1{ left:0; top:2%; } .fc-3{ left:2%; }
+  }
+
+  /* ---------- Marquee strip ---------- */
+  .strip{ border-top:1px solid var(--line); border-bottom:1px solid var(--line); padding:22px 0; overflow:hidden; background:var(--bg-soft); }
+  .strip-track{ display:flex; gap:56px; width:max-content; animation:marquee 32s linear infinite; }
+  .strip-track span{ font-family:var(--mono); font-size:13px; letter-spacing:0.08em; color:var(--ink-faint); text-transform:uppercase; display:flex; align-items:center; gap:10px; white-space:nowrap; }
+  .strip-track span::before{ content:"◆"; color:var(--aqua); font-size:8px; }
+  @keyframes marquee{ from{ transform:translateX(0); } to{ transform:translateX(-50%); } }
+
+  /* ---------- Intro ---------- */
+  .intro-grid{ display:grid; grid-template-columns:0.9fr 1.1fr; gap:clamp(30px,6vw,90px); align-items:start; }
+  .intro-list{ display:flex; flex-direction:column; margin-top:6px; }
+  .intro-item{ display:flex; gap:18px; padding:20px 0; border-bottom:1px solid var(--line); }
+  .intro-item:first-child{ border-top:1px solid var(--line); }
+  .intro-item .n{ font-family:var(--mono); font-size:12px; color:var(--aqua); padding-top:3px; }
+  .intro-item h4{ font-size:16.5px; font-weight:600; margin-bottom:5px; color:var(--navy-deep); }
+  .intro-item p{ font-size:14.5px; color:var(--ink-soft); line-height:1.6; max-width:440px; }
+  @media (max-width:900px){ .intro-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Tech cards ---------- */
+  .tech-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .tech-card{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:32px 28px 30px; position:relative; overflow:hidden;
+    transition:transform .5s var(--ease), box-shadow .5s var(--ease), border-color .5s ease;
+  }
+  .tech-card:hover{ transform:translateY(-6px); box-shadow:var(--shadow-lg); border-color:transparent; }
+  .tech-card .tag{ font-family:var(--mono); font-size:12px; color:var(--ink-faint); letter-spacing:0.06em; margin-bottom:22px; display:block; }
+  .tech-card h3{ margin-bottom:12px; }
+  .tech-card p{ font-size:14.5px; color:var(--ink-soft); line-height:1.65; margin-bottom:26px; }
+  .tech-visual{ height:120px; border-radius:14px; background:var(--bg-soft); position:relative; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+
+  /* AI brain viz */
+  .viz-ai{ position:relative; width:100%; height:100%; }
+  .viz-ai svg{ width:100%; height:100%; }
+  .viz-ai .pulse-dot{ animation:pulse-op 2.4s ease-in-out infinite; }
+  .viz-ai .pulse-dot:nth-child(2){ animation-delay:.4s; }
+  .viz-ai .pulse-dot:nth-child(3){ animation-delay:.8s; }
+  @keyframes pulse-op{ 0%,100%{ opacity:.35; } 50%{ opacity:1; } }
+
+  /* loop mini viz */
+  .viz-loop{ position:relative; width:78px; height:78px; }
+  .viz-loop .ring{ position:absolute; inset:0; border-radius:50%; border:2px dashed rgba(10,42,74,0.18); }
+  .viz-loop .dot{ position:absolute; width:9px; height:9px; border-radius:50%; background:var(--aqua); top:0; left:50%; margin-left:-4.5px; box-shadow:0 0 0 5px rgba(18,183,214,0.16);
+    offset-path:circle(39px at 39px 39px); animation:loopmove 4s linear infinite; }
+  @keyframes loopmove{ from{ offset-distance:0%; } to{ offset-distance:100%; } }
+  .viz-loop .center{ position:absolute; inset:26px; border-radius:50%; background:var(--panel); border:1px solid var(--line); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:11px; color:var(--navy-deep); font-weight:500; }
+
+  /* droplet mini viz */
+  .viz-drop{ position:relative; width:100%; height:100%; display:flex; align-items:flex-end; justify-content:center; gap:8px; }
+  .viz-drop .bignum{ font-family:var(--disp); font-size:34px; font-weight:700; color:var(--navy-deep); line-height:1; }
+  .viz-drop .bignum sup{ font-size:16px; color:var(--aqua); }
+
+  @media (max-width:900px){ .tech-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- How it works ---------- */
+  .hiw-track{ position:relative; }
+  .hiw-line{ position:absolute; left:0; right:0; top:26px; height:1px; background:var(--line); }
+  .hiw-line-fill{ position:absolute; left:0; top:0; height:100%; width:0%; background:linear-gradient(90deg,var(--aqua),var(--blue)); transition:width 1.2s var(--ease); }
+  .hiw-grid{ display:grid; grid-template-columns:repeat(6,1fr); gap:14px; position:relative; z-index:1; }
+  .hiw-step{ display:flex; flex-direction:column; align-items:flex-start; gap:14px; }
+  .hiw-dot{ width:52px; height:52px; border-radius:50%; background:var(--panel); border:1px solid var(--line-strong); display:flex; align-items:center; justify-content:center; font-family:var(--mono); font-size:13px; color:var(--navy-deep); transition:background .4s ease, color .4s ease, border-color .4s ease, transform .4s ease; }
+  .hiw-step.in .hiw-dot{ background:var(--navy-deep); color:#fff; border-color:var(--navy-deep); transform:scale(1.05); }
+  .hiw-step h4{ font-size:15.5px; font-weight:600; }
+  .hiw-step p{ font-size:13px; color:var(--ink-soft); line-height:1.55; }
+  @media (max-width:980px){
+    .hiw-line{ left:26px; top:0; bottom:0; right:auto; width:1px; height:auto; }
+    .hiw-line-fill{ width:100%; height:0%; }
+    .hiw-grid{ grid-template-columns:1fr; gap:34px; padding-left:66px; position:relative; }
+    .hiw-dot{ position:absolute; left:0; }
+  }
+
+  /* ---------- Dashboard ---------- */
+  .dash-wrap{ display:grid; grid-template-columns:1fr 1.15fr; gap:40px; align-items:center; }
+  .dash-panel{
+    background:linear-gradient(165deg, var(--navy-deep), #0c2c48 60%, #0a3350);
+    border-radius:26px; padding:30px; position:relative; overflow:hidden;
+    box-shadow:var(--shadow-lg);
+  }
+  .dash-panel::before{ content:""; position:absolute; inset:0; background:linear-gradient(120deg, transparent 40%, rgba(18,183,214,0.12) 50%, transparent 60%); background-size:220% 220%; animation:scanshift 6s ease-in-out infinite; pointer-events:none; }
+  @keyframes scanshift{ 0%{ background-position:0% 0%; } 50%{ background-position:100% 100%; } 100%{ background-position:0% 0%; } }
+  .dash-top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:22px; }
+  .dash-top .t{ font-family:var(--mono); font-size:12px; color:rgba(234,247,251,0.55); letter-spacing:0.08em; }
+  .dash-live{ display:flex; align-items:center; gap:7px; font-family:var(--mono); font-size:11px; color:#8FE1EF; }
+  .dash-live .d{ width:6px; height:6px; border-radius:50%; background:#3EE0A8; box-shadow:0 0 0 4px rgba(62,224,168,0.2); animation:pulse-op 1.8s ease-in-out infinite; }
+  .dash-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-bottom:18px; }
+  .dash-cell{ background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:15px 16px; }
+  .dash-cell .l{ font-family:var(--mono); font-size:10.5px; color:rgba(234,247,251,0.5); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:8px; }
+  .dash-cell .v{ font-family:var(--disp); font-size:19px; font-weight:600; color:#fff; }
+  .dash-cell .v.good{ color:#66E3B4; }
+  .dash-cell .v.aqua{ color:#8FE1EF; }
+  .dash-graph{ background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.09); border-radius:14px; padding:16px 18px 12px; }
+  .dash-graph .l{ font-family:var(--mono); font-size:10.5px; color:rgba(234,247,251,0.5); letter-spacing:0.05em; text-transform:uppercase; margin-bottom:10px; }
+  .dash-graph svg{ width:100%; height:76px; display:block; }
+  .dash-copy .eyebrow{ margin-bottom:16px; }
+  .dash-copy p{ margin-top:16px; margin-bottom:26px; }
+  .dash-flow{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px; }
+  .dash-flow .step{ font-family:var(--mono); font-size:12px; padding:8px 13px; border-radius:100px; background:var(--bg-soft); border:1px solid var(--line); color:var(--navy-deep); }
+  .dash-flow .arrow{ color:var(--ink-faint); font-size:13px; }
+  @media (max-width:980px){ .dash-wrap{ grid-template-columns:1fr; } .dash-copy{ order:-1; } }
+  @media (max-width:560px){ .dash-grid{ grid-template-columns:1fr 1fr; } }
+
+  /* ---------- Loop section ---------- */
+  .loop-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:50px; align-items:center; }
+  .loop-visual{ position:relative; aspect-ratio:1/1; max-width:420px; margin:0 auto; width:100%; }
+  .loop-svg{ width:100%; height:100%; }
+  .loop-node{ position:absolute; width:96px; text-align:center; transform:translate(-50%,-50%); }
+  .loop-node .ndot{ width:13px; height:13px; border-radius:50%; background:var(--panel); border:2px solid var(--aqua); margin:0 auto 8px; transition:background .4s ease, transform .4s ease; }
+  .loop-node.active .ndot{ background:var(--aqua); transform:scale(1.25); box-shadow:0 0 0 6px rgba(18,183,214,0.18); }
+  .loop-node .nlbl{ font-family:var(--mono); font-size:10.5px; letter-spacing:0.02em; color:var(--ink-soft); line-height:1.3; transition:color .4s ease; }
+  .loop-node.active .nlbl{ color:var(--navy-deep); font-weight:500; }
+  .loop-center{ position:absolute; inset:30%; border-radius:50%; background:var(--panel); border:1px solid var(--line); box-shadow:var(--shadow-sm); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; }
+  .loop-center .big{ font-family:var(--disp); font-size:30px; font-weight:700; color:var(--navy-deep); }
+  .loop-center .sm{ font-family:var(--mono); font-size:10px; color:var(--ink-faint); letter-spacing:0.08em; text-transform:uppercase; }
+  .loop-copy p{ margin-top:16px; margin-bottom:26px; }
+  .loop-list{ display:flex; flex-direction:column; gap:2px; }
+  .loop-list li{ display:flex; align-items:baseline; gap:12px; padding:11px 0; border-bottom:1px solid var(--line); font-size:14.5px; color:var(--ink-soft); }
+  .loop-list li .k{ font-family:var(--mono); font-size:12px; color:var(--aqua); flex:none; width:20px; }
+  .loop-list li b{ color:var(--navy-deep); font-weight:600; }
+  @media (max-width:900px){ .loop-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------- Water savings ---------- */
+  .savings-hero{ text-align:center; margin-bottom:56px; }
+  .savings-num{ font-family:var(--disp); font-weight:700; font-size:clamp(5rem,18vw,11rem); line-height:0.9; background:linear-gradient(120deg,var(--navy-deep) 10%, var(--aqua) 55%, var(--blue) 95%); -webkit-background-clip:text; background-clip:text; color:transparent; letter-spacing:-0.03em; }
+  .savings-num sup{ font-size:0.28em; -webkit-text-fill-color:var(--aqua); color:var(--aqua); }
+  .savings-sub{ font-family:var(--disp); font-size:clamp(1.3rem,2.6vw,1.9rem); font-weight:600; color:var(--navy-deep); margin-top:6px; }
+  .compare-wrap{ display:grid; grid-template-columns:1fr 1fr; gap:24px; max-width:820px; margin:0 auto; }
+  .compare-card{ background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:26px 26px 30px; }
+  .compare-card .top{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .compare-card h4{ font-size:15px; font-weight:600; color:var(--navy-deep); }
+  .compare-card .pct{ font-family:var(--mono); font-size:13px; color:var(--ink-faint); }
+  .bars{ display:flex; flex-direction:column; gap:9px; }
+  .bar-row{ height:15px; border-radius:6px; background:var(--bg-soft); overflow:hidden; position:relative; }
+  .bar-fill{ height:100%; border-radius:6px; width:0%; transition:width 1.4s var(--ease); }
+  .compare-card.trad .bar-fill{ background:linear-gradient(90deg,#B9C7D3,#8FA3B4); }
+  .compare-card.aqua .bar-fill{ background:linear-gradient(90deg,var(--aqua),var(--blue)); }
+  .drop-rain{ position:relative; height:34px; margin-top:18px; overflow:hidden; }
+  .drop{ position:absolute; top:-18px; width:5px; height:12px; border-radius:50% 50% 50% 0; background:var(--aqua); opacity:0.5; transform:rotate(45deg); animation:dropfall 2.6s linear infinite; }
+  @keyframes dropfall{ from{ transform:translateY(-18px) rotate(45deg); opacity:0; } 15%{ opacity:.6; } to{ transform:translateY(46px) rotate(45deg); opacity:0; } }
+  .savings-disclaimer{ text-align:center; font-size:12.5px; color:var(--ink-faint); max-width:520px; margin:34px auto 0; line-height:1.6; }
+  @media (max-width:700px){ .compare-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------- Scroll Story (pinned 3D faucet) ---------- */
+  .story{ position:relative; background:linear-gradient(180deg,var(--navy-deep), #071c30 55%, var(--navy-deep)); height:calc(var(--steps) * 100vh); }
+  .story-sticky{ position:sticky; top:0; height:100svh; overflow:hidden; display:flex; align-items:center; justify-content:center; }
+  .story-bg-label{ position:absolute; inset:0; display:flex; align-items:center; justify-content:center; z-index:1; pointer-events:none; }
+  .story-bg-label span{ font-family:var(--disp); font-weight:700; font-size:min(40vw,460px); line-height:1; color:rgba(255,255,255,0.035); letter-spacing:-0.03em; transition:opacity .5s ease; }
+  .story-canvas-wrap{ position:absolute; inset:0; z-index:2; }
+  .story-canvas-wrap canvas{ width:100%; height:100%; }
+  .story #storyFallback{ z-index:2; }
+  .story .showcase-fallback{ position:absolute; inset:0; display:none; align-items:center; justify-content:center; }
+
+  .story-panel{
+    position:absolute; top:50%; z-index:3; width:min(420px, 42vw);
+    transform:translateY(-50%) translateX(0); opacity:0; pointer-events:none;
+    transition:opacity .7s var(--ease), transform .7s var(--ease);
+    padding:26px 28px; border-radius:20px;
+    background:rgba(7,26,45,0.42); backdrop-filter:blur(18px) saturate(160%); -webkit-backdrop-filter:blur(18px) saturate(160%);
+    border:1px solid rgba(255,255,255,0.08);
+  }
+  .story-panel.side-left{ left:clamp(20px,5vw,64px); transform:translateY(-50%) translateX(-18px); }
+  .story-panel.side-right{ right:clamp(20px,5vw,64px); transform:translateY(-50%) translateX(18px); }
+  .story-panel.active{ opacity:1; pointer-events:auto; transform:translateY(-50%) translateX(0); }
+  .story-panel .eyebrow{ color:#8FE1EF; margin-bottom:14px; }
+  .story-panel .eyebrow::before{ background:#8FE1EF; box-shadow:0 0 0 4px rgba(143,225,239,0.16); }
+  .story-panel h2{ color:#fff; font-size:clamp(1.7rem,2.6vw,2.3rem); margin-bottom:14px; }
+  .story-panel p.lead{ color:rgba(234,247,251,0.65); font-size:14.5px; max-width:none; }
+  .story-chip-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:18px; }
+  .story-chip-row .step{ font-family:var(--mono); font-size:11.5px; padding:7px 12px; border-radius:100px; background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.12); color:#eaf7fb; }
+  .story-chip-row .arrow{ color:rgba(234,247,251,0.4); font-size:12px; }
+  .story-stat-row{ display:flex; gap:22px; margin-top:22px; flex-wrap:wrap; }
+  .story-stat-row div{ display:flex; flex-direction:column; gap:4px; }
+  .story-stat-row .v{ font-family:var(--disp); font-size:19px; font-weight:600; }
+  .story-stat-row .v.good{ color:#66E3B4; } .story-stat-row .v.aqua{ color:#8FE1EF; }
+  .story-stat-row .l{ font-family:var(--mono); font-size:10px; color:rgba(234,247,251,0.45); text-transform:uppercase; letter-spacing:0.04em; }
+  .loop-list.light li{ border-bottom-color:rgba(255,255,255,0.1); color:rgba(234,247,251,0.65); }
+  .loop-list.light li b{ color:#fff; }
+  .loop-list.light li .k{ color:#8FE1EF; }
+  .story-savings-num{ font-family:var(--disp); font-weight:700; font-size:clamp(3.4rem,6vw,5.2rem); line-height:0.95; margin-top:6px; background:linear-gradient(100deg,#fff 10%, #8FE1EF 60%, #2F6FED 100%); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .story-savings-num sup{ font-size:0.3em; -webkit-text-fill-color:#8FE1EF; }
+  .story-disclaimer{ font-size:11.5px; color:rgba(234,247,251,0.4); margin-top:14px; line-height:1.6; }
+  .story-feature-list{ display:flex; flex-direction:column; gap:2px; margin-top:18px; }
+  .story-feature-list li{ display:flex; align-items:center; gap:10px; padding:10px 0; border-bottom:1px solid rgba(255,255,255,0.08); font-size:14px; color:rgba(234,247,251,0.75); }
+  .story-feature-list .dot{ width:6px; height:6px; border-radius:50%; background:#8FE1EF; flex:none; }
+
+  .story-progress{ position:absolute; z-index:4; right:clamp(18px,4vw,40px); top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:10px; }
+  .story-progress span{ width:6px; height:6px; border-radius:50%; background:rgba(255,255,255,0.22); transition:background .4s ease, transform .4s ease; }
+  .story-progress span.active{ background:#8FE1EF; transform:scale(1.5); }
+  .story-scroll-hint{ position:absolute; bottom:22px; left:50%; transform:translateX(-50%); z-index:4; display:flex; align-items:center; gap:10px; font-family:var(--mono); font-size:11px; color:rgba(234,247,251,0.5); letter-spacing:0.08em; text-transform:uppercase; opacity:1; transition:opacity .5s ease; }
+  .story-scroll-hint .l{ width:1px; height:24px; background:linear-gradient(to bottom, rgba(234,247,251,0.5), transparent); position:relative; overflow:hidden; }
+  .story-scroll-hint .l::after{ content:""; position:absolute; top:-100%; left:0; width:100%; height:100%; background:#8FE1EF; animation:scrolldrop 2.2s ease-in-out infinite; }
+  .story.at-end .story-scroll-hint{ opacity:0; }
+
+  @media (max-width:900px){
+    .story{ height:calc(var(--steps) * 92vh); }
+    .story-panel{ width:calc(100vw - 40px); left:20px !important; right:20px !important; top:auto; bottom:8%; transform:translateY(12px) !important; padding:22px 22px; }
+    .story-panel.active{ transform:translateY(0) !important; }
+    .story-bg-label span{ font-size:34vw; }
+    .story-progress{ right:14px; }
+  }
+
+  /* ---------- Deployment ---------- */
+  .deploy-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+  .deploy-card{ background:var(--panel); border:1px solid var(--line); border-radius:18px; padding:26px 22px; display:flex; flex-direction:column; gap:14px; transition:transform .45s var(--ease), box-shadow .45s var(--ease); }
+  .deploy-card:hover{ transform:translateY(-5px); box-shadow:var(--shadow-md); }
+  .deploy-card .ic{ width:42px; height:42px; border-radius:12px; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; color:var(--navy-deep); }
+  .deploy-card .ic svg{ width:21px; height:21px; }
+  .deploy-card h4{ font-size:15.5px; font-weight:600; }
+  .deploy-card p{ font-size:13px; color:var(--ink-soft); line-height:1.55; }
+  @media (max-width:900px){ .deploy-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:560px){ .deploy-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Monitoring ---------- */
+  .mon-wrap{ display:grid; grid-template-columns:1.05fr 1fr; gap:40px; align-items:center; }
+  .mon-panel{ background:var(--panel); border:1px solid var(--line); border-radius:26px; padding:28px; box-shadow:var(--shadow-md); }
+  .mon-head{ display:flex; justify-content:space-between; align-items:center; margin-bottom:20px; }
+  .mon-head h4{ font-size:16px; font-weight:600; color:var(--navy-deep); }
+  .mon-head .online{ font-family:var(--mono); font-size:11.5px; color:#0EA672; display:flex; align-items:center; gap:6px; }
+  .mon-head .online .d{ width:6px; height:6px; border-radius:50%; background:#0EA672; animation:pulse-op 1.8s infinite; }
+  .mon-stats{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin-bottom:20px; }
+  .mon-stat{ background:var(--bg-soft); border-radius:14px; padding:15px 16px; }
+  .mon-stat .l{ font-family:var(--mono); font-size:10.5px; color:var(--ink-faint); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:7px; }
+  .mon-stat .v{ font-family:var(--disp); font-size:21px; font-weight:600; color:var(--navy-deep); }
+  .mon-map{ display:grid; grid-template-columns:repeat(12,1fr); gap:7px; padding:6px 2px; }
+  .mon-map .u{ aspect-ratio:1/1; border-radius:4px; background:rgba(18,183,214,0.18); }
+  .mon-map .u.on{ background:var(--aqua); }
+  .mon-map .u.alert{ background:#F0A83C; }
+  .mon-copy p{ margin-top:16px; margin-bottom:0; }
+  @media (max-width:980px){ .mon-wrap{ grid-template-columns:1fr; } .mon-copy{ order:-1; } }
+
+  /* ---------- Sustainability ---------- */
+  .sus-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
+  .sus-card{ text-align:left; padding:8px 0; }
+  .sus-card .icwrap{ width:52px; height:52px; border-radius:14px; background:var(--bg-soft); display:flex; align-items:center; justify-content:center; margin-bottom:20px; color:var(--aqua); }
+  .sus-card .icwrap svg{ width:24px; height:24px; }
+  .sus-card h4{ font-size:17px; font-weight:600; margin-bottom:10px; }
+  .sus-card p{ font-size:14.5px; color:var(--ink-soft); line-height:1.65; }
+  @media (max-width:900px){ .sus-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- About ---------- */
+  .about-wrap{ display:grid; grid-template-columns:0.85fr 1.15fr; gap:60px; align-items:center; }
+  .about-figure{ aspect-ratio:4/3; border-radius:24px; background:linear-gradient(150deg,var(--navy-deep),#0d3557); position:relative; overflow:hidden; }
+  .about-figure::before{ content:""; position:absolute; inset:0; background:radial-gradient(circle at 30% 20%, rgba(18,183,214,0.35), transparent 55%); }
+  .about-figure .ring{ position:absolute; border-radius:50%; border:1px solid rgba(255,255,255,0.14); }
+  .about-figure .r1{ width:70%; height:70%; top:15%; left:15%; }
+  .about-figure .r2{ width:46%; height:46%; top:27%; left:27%; border-color:rgba(143,225,239,0.3); }
+  .about-copy p{ margin-top:18px; margin-bottom:28px; }
+  .about-stats{ display:flex; gap:40px; flex-wrap:wrap; }
+  .about-stats div{ display:flex; flex-direction:column; gap:4px; }
+  .about-stats .v{ font-family:var(--disp); font-size:26px; font-weight:600; color:var(--navy-deep); }
+  .about-stats .l{ font-size:12.5px; color:var(--ink-faint); }
+  @media (max-width:900px){ .about-wrap{ grid-template-columns:1fr; } }
+
+  /* ---------- Contact ---------- */
+  .contact{ background:var(--navy-deep); color:#fff; border-radius:32px; margin:0 clamp(16px,4vw,40px); padding:clamp(44px,7vw,80px) clamp(24px,6vw,72px); position:relative; overflow:hidden; }
+  .contact::before{ content:""; position:absolute; inset:0; background:radial-gradient(900px 500px at 85% 0%, rgba(18,183,214,0.16), transparent 60%); pointer-events:none; }
+  .contact-top{ position:relative; z-index:1; max-width:640px; margin-bottom:48px; }
+  .contact-top h2{ color:#fff; margin-bottom:16px; }
+  .contact-top p{ color:rgba(234,247,251,0.62); margin-bottom:30px; }
+  .contact-top .btn-ghost{ color:#fff; border-color:rgba(255,255,255,0.22); }
+  .contact-top .btn-ghost:hover{ border-color:#fff; background:rgba(255,255,255,0.06); }
+  .contact-grid{ position:relative; z-index:1; display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1/-1; }
+  .field label{ font-family:var(--mono); font-size:11px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(234,247,251,0.55); }
+  .field input, .field textarea{
+    background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.14); border-radius:12px;
+    padding:13px 15px; color:#fff; font-family:var(--body); font-size:14.5px; resize:vertical;
+    transition:border-color .3s ease, background .3s ease;
+  }
+  .field input::placeholder, .field textarea::placeholder{ color:rgba(234,247,251,0.32); }
+  .field input:focus, .field textarea:focus{ outline:none; border-color:var(--aqua); background:rgba(255,255,255,0.09); }
+  .field.error input, .field.error textarea{ border-color:#F0715F; }
+  .field .errmsg{ font-size:12px; color:#F0958A; min-height:14px; }
+  .contact-submit{ display:flex; align-items:center; gap:18px; margin-top:8px; grid-column:1/-1; }
+  .form-status{ font-family:var(--mono); font-size:12.5px; color:#66E3B4; opacity:0; transition:opacity .4s ease; }
+  .form-status.show{ opacity:1; }
+  @media (max-width:700px){ .contact-grid{ grid-template-columns:1fr; } }
+
+  /* ---------- Footer ---------- */
+  footer{ padding:64px 0 34px; }
+  .foot-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:40px; flex-wrap:wrap; padding-bottom:40px; border-bottom:1px solid var(--line); margin-bottom:24px; }
+  .foot-brand .logo{ margin-bottom:14px; }
+  .foot-brand p{ font-size:13.5px; color:var(--ink-faint); max-width:260px; }
+  .foot-links{ display:flex; gap:60px; flex-wrap:wrap; }
+  .foot-col h5{ font-family:var(--mono); font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink-faint); margin-bottom:14px; }
+  .foot-col a{ display:block; font-size:14px; color:var(--ink-soft); padding:6px 0; transition:color .25s ease; }
+  .foot-col a:hover{ color:var(--navy-deep); }
+  .foot-bottom{ display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; font-size:12.5px; color:var(--ink-faint); }
+
+  /* cursor */
+  .cursor-dot{ position:fixed; width:8px; height:8px; border-radius:50%; background:var(--aqua); pointer-events:none; z-index:9998; transform:translate(-50%,-50%); transition:opacity .3s ease, transform .15s ease; opacity:0; mix-blend-mode:normal; }
+  @media (hover:hover) and (pointer:fine){ .cursor-dot.show{ opacity:1; } }
+
+  /* ---------- Minimalist Faucet SVG Illustration ---------- */
+  .faucet-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    pointer-events: auto;
+    /* Custom properties for scroll-driven interpolation */
+    --f-x: 0px;
+    --f-y: 0px;
+    --f-scale: 1;
+    transform: translate3d(var(--f-x), var(--f-y), 0) scale(var(--f-scale));
+    transition: transform 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  
+  .faucet-svg {
+    width: 100%;
+    height: 100%;
+    max-height: 520px;
+    overflow: visible;
+  }
+  
+  /* Cast shadow transitions */
+  .faucet-cast-shadow {
+    opacity: 0.13;
+    transition: opacity 0.4s ease, transform 0.4s ease;
+  }
+  
+  /* Faucet lever rotation */
+  .faucet-lever-group {
+    transform-origin: 343px 375px;
+    transition: transform 0.35s cubic-bezier(0.25, 0.8, 0.25, 1);
+  }
+  .faucet-container:hover .faucet-lever-group,
+  .faucet-container.dispensing .faucet-lever-group {
+    transform: rotate(-14deg);
+  }
+  
+  /* Sensor animations */
+  .faucet-sensor-halo {
+    transform-origin: 318px 280px;
+    animation: sensorPulse 2.2s infinite ease-out;
+  }
+  @keyframes sensorPulse {
+    0% { transform: scale(0.7); opacity: 0.8; }
+    50% { opacity: 0.5; }
+    100% { transform: scale(2.4); opacity: 0; }
+  }
+  
+  /* Water flow stream */
+  .faucet-water-stream-group {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .faucet-container.dispensing .faucet-water-stream-group {
+    opacity: 1 !important;
+  }
+  .faucet-water-stream {
+    animation: waterFlowing 0.6s infinite linear;
+  }
+  @keyframes waterFlowing {
+    from { stroke-dashoffset: 0; }
+    to { stroke-dashoffset: -18; }
+  }
+  
+  /* Water splash on deck */
+  .water-splash {
+    animation: splashActive 0.3s infinite alternate ease-in-out;
+    transform-origin: 120px 420px;
+  }
+  @keyframes splashActive {
+    0% { transform: scale(0.9) translateY(1px); opacity: 0.7; }
+    100% { transform: scale(1.1) translateY(-1px); opacity: 1; }
+  }
+  
+  /* Scroll Story customization */
+  .story-sticky .faucet-container {
+    position: absolute;
+    width: 60%;
+    height: 75%;
+    /* Keep centered by default, transforms will position it */
+    top: 10%;
+    left: 20%;
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    filter: drop-shadow(0 20px 50px rgba(0,0,0,0.12));
+  }
+  
+  /* Light/Dark adjustment inside story */
+  .story-sticky .faucet-svg {
+    max-height: 100%;
+  }
+  
+  /* Adjustments for smaller screens */
+  @media (max-width: 900px) {
+    .story-sticky .faucet-container {
+      width: 80%;
+      left: 10%;
+      top: 5%;
+      height: 55%;
+    }
+  }
+  .logo {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.logo-image {
+    width: 40px;
+    height: 43px;
+    object-fit: contain;
+    display: block;
+}
+</style>
+</head>
+<body>
+
+<div id="loader">
+  <div class="loader-mark">AQUAAI</div>
+  <div class="loader-bar"><div class="loader-fill" id="loaderFill"></div></div>
+  <div class="loader-pct" id="loaderPct">Loading system — 0%</div>
+</div>
+
+<div class="cursor-dot" id="cursorDot"></div>
+
+<!-- ================= NAV ================= -->
+  <header class="nav" id="siteNav">
+    <div class="wrap nav-inner">
+      <a href="#home" class="logo">
+    <img src="logo.png" alt="AquaAI Logo" class="logo-image">AquaAI</a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#technology" data-nav="technology">Technology</a>
+        <a href="#how-it-works" data-nav="how-it-works">How It Works</a>
+        <a href="#sustainability" data-nav="sustainability">Sustainability</a>
+        <a href="#about" data-nav="about">About</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <a href="#contact" class="btn btn-primary btn-sm nav-cta">Talk to AquaAI</a>
+      <button class="burger" id="burger" aria-label="Open menu"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">Home</a>
+  <a href="#technology">Technology</a>
+  <a href="#how-it-works">How It Works</a>
+  <a href="#sustainability">Sustainability</a>
+  <a href="#about">About</a>
+  <a href="#contact">Contact</a>
+  <a href="#contact" class="btn btn-primary">Talk to AquaAI</a>
+</div>
+
+<!-- ================= HERO ================= -->
+<section class="hero" id="home">
+  <div class="hero-grid"></div>
+  <div class="wrap hero-inner">
+    <div class="hero-copy">
+      <span class="eyebrow">AI-Powered Water Technology</span>
+      <h1 class="h1">Every drop<br><em>intelligently saved.</em></h1>
+      <p class="lead">AquaAI combines intelligent sensing, AI-powered predictive maintenance and precision water control to create the next generation of smart water dispensing.</p>
+      <div class="hero-actions">
+        <a href="#technology" class="btn btn-primary">Explore Technology <span class="btn-arrow">→</span></a>
+        <a href="#how-it-works" class="btn btn-ghost">See How It Works</a>
+      </div>
+      <div class="hero-meta">
+        <div><span class="num">98%</span><span class="lbl">AI system health</span></div>
+        <div><span class="num">20s</span><span class="lbl">Intelligent dispensing loop</span></div>
+        <div><span class="num">60%*</span><span class="lbl">Up to water saved</span></div>
+      </div>
+    </div>
+    <div class="hero-stage">
+      <div class="stage-glow"></div>
+      <div class="hero-canvas-wrap" id="heroCanvasWrap" style="cursor: pointer;">
+        <div class="faucet-container" id="heroFaucet">
+          <div class="faucet-svg-wrap" style="width: 100%; height: 100%; display: flex; align-items: center; justify-content: center; transform-style: preserve-3d; transition: transform 0.15s ease-out;">
+            <svg class="faucet-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <filter id="shadowFilterHero" x="-30%" y="-30%" width="160%" height="160%">
+                  <feGaussianBlur in="SourceAlpha" stdDeviation="16" />
+                  <feOffset dx="-50" dy="15" />
+                  <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+                  <feMerge>
+                    <feMergeNode />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <linearGradient id="bodyGradHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0E1726" />
+                  <stop offset="35%" stop-color="#1B2535" />
+                  <stop offset="70%" stop-color="#1E293B" />
+                  <stop offset="100%" stop-color="#0F172A" />
+                </linearGradient>
+                <linearGradient id="handleGradHero" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#0F172A" />
+                  <stop offset="50%" stop-color="#1E293B" />
+                  <stop offset="100%" stop-color="#090D16" />
+                </linearGradient>
+              </defs>
+              <g class="faucet-cast-shadow" filter="url(#shadowFilterHero)">
+                <path d="M 330 420 L 330 250 C 330 130, 270 90, 220 90 C 170 90, 120 130, 120 250 L 120 280" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" />
+                <path d="M 362 370 L 378 370" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" />
+                <circle cx="362" cy="374" r="11" fill="#000" />
+                <path d="M 374 330 L 374 374" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" />
+              </g>
+              <path class="countertop" d="M 0 420 L 500 420" stroke="#CBD5E1" stroke-width="6" stroke-linecap="square" />
+              <rect class="faucet-base" x="317" y="325" width="26" height="95" rx="3" fill="url(#bodyGradHero)" />
+              <path class="faucet-spout" d="M 330 325 L 330 230 C 330 120, 275 80, 220 80 C 165 80, 120 120, 120 230 L 120 265" fill="none" stroke="url(#bodyGradHero)" stroke-width="24" stroke-linecap="butt" />
+              <rect class="faucet-nozzle" x="106" y="265" width="28" height="15" rx="2" fill="url(#handleGradHero)" />
+              <ellipse class="faucet-nozzle-tip" cx="120" cy="280" rx="13" ry="4" fill="var(--aqua)" />
+              <circle class="faucet-handle-hub" cx="343" cy="375" r="10" fill="url(#handleGradStory)" />
+              <rect class="faucet-handle-stem" x="348" y="371" width="12" height="8" rx="1" fill="url(#handleGradStory)" />
+              <g class="faucet-lever-group">
+                <rect class="faucet-lever" x="357" y="330" width="6" height="48" rx="2.5" fill="url(#bodyGradHero)" />
+              </g>
+              <circle class="faucet-sensor" cx="318" cy="280" r="4.5" fill="var(--blue)" />
+              <circle class="faucet-sensor-halo" cx="318" cy="280" r="8" fill="none" stroke="var(--aqua)" stroke-width="1.5" opacity="0.6" />
+              <g class="faucet-water-stream-group">
+                <path class="faucet-water-stream" d="M 120 282 L 120 420" stroke="var(--aqua)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" />
+                <path class="water-splash" d="M 105 420 C 110 415, 115 418, 120 420 C 125 418, 130 415, 135 420" fill="none" stroke="var(--aqua)" stroke-width="2.5" stroke-linecap="round" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="float-card fc-1"><span class="lbl">AI Health</span><span class="val">98%</span></div>
+      <div class="float-card fc-2"><span class="lbl">Water Saved</span><span class="val">60% <small>*up to</small></span></div>
+      <div class="float-card fc-3"><span class="lbl">Loop</span><span class="val">20 <small>sec</small></span></div>
+      <div class="hero-drag-hint" id="heroInteractionHint">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:14px; height:14px; display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg>
+        Click to dispense
+      </div>
+    </div>
+  </div>
+  <div class="scroll-cue"><div class="line"></div><span>Scroll</span></div>
+</section>
+
+<!-- ================= STRIP ================= -->
+<div class="strip">
+  <div class="wrap" style="overflow:hidden;">
+    <div class="strip-track" id="stripTrack">
+      <span>AI Predictive Maintenance</span>
+      <span>20‑Second Intelligent Loop</span>
+      <span>Up to 60% Water Savings</span>
+      <span>Custom‑Engineered Outlet</span>
+      <span>Built for Campuses &amp; Public Spaces</span>
+      <span>Connected Monitoring</span>
+    </div>
+  </div>
+</div>
+
+<!-- ================= INTRO ================= -->
+<section class="section" id="intro">
+  <div class="wrap intro-grid">
+    <div class="reveal">
+      <span class="eyebrow">Company</span>
+      <h2 class="h2" style="margin-top:16px;">Water infrastructure, reimagined.</h2>
+      <p class="lead" style="margin-top:20px;">AquaAI rebuilds the dispenser from the ground up — as a connected, self‑monitoring system that thinks before it flows.</p>
+    </div>
+    <div class="intro-list">
+      <div class="intro-item reveal"><span class="n">01</span><div><h4>Smart Sensors</h4><p>Detection, flow and condition sensing built into every unit.</p></div></div>
+      <div class="intro-item reveal"><span class="n">02</span><div><h4>AI Analytics</h4><p>Continuous analysis of system behavior to catch issues early.</p></div></div>
+      <div class="intro-item reveal"><span class="n">03</span><div><h4>Intelligent Flow Control</h4><p>Precision dispensing that responds to real usage, not guesswork.</p></div></div>
+      <div class="intro-item reveal"><span class="n">04</span><div><h4>Predictive Maintenance</h4><p>Sensor data forecasts problems before they cause downtime.</p></div></div>
+      <div class="intro-item reveal"><span class="n">05</span><div><h4>Water Conservation</h4><p>Engineered to reduce waste at the point of dispensing.</p></div></div>
+      <div class="intro-item reveal"><span class="n">06</span><div><h4>Connected Monitoring</h4><p>A live view across every dispenser in a deployment.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TECH CARDS ================= -->
+<section class="section" id="technology">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Core Technology</span>
+      <h2 class="h2">Intelligence in every flow.</h2>
+      <p class="lead">Three systems working together inside every AquaAI dispenser.</p>
+    </div>
+    <div class="tech-grid stagger">
+      <div class="tech-card reveal" style="--i:0">
+        <span class="tag">01 — Predictive Maintenance</span>
+        <h3>AI Predictive Maintenance</h3>
+        <p>Identify abnormal system behavior before it becomes a failure.</p>
+        <div class="tech-visual">
+          <div class="viz-ai">
+            <svg viewBox="0 0 200 120"><g stroke="#12B7D6" stroke-width="1.4" fill="none" opacity="0.55">
+              <line x1="40" y1="60" x2="90" y2="35"/><line x1="40" y1="60" x2="90" y2="60"/><line x1="40" y1="60" x2="90" y2="85"/>
+              <line x1="90" y1="35" x2="140" y2="55"/><line x1="90" y1="60" x2="140" y2="55"/><line x1="90" y1="85" x2="140" y2="55"/>
+              <line x1="140" y1="55" x2="170" y2="55"/>
+            </g>
+              <circle class="pulse-dot" cx="40" cy="60" r="5" fill="#0A2A4A"/>
+              <circle class="pulse-dot" cx="90" cy="35" r="4" fill="#12B7D6"/>
+              <circle class="pulse-dot" cx="90" cy="60" r="4" fill="#12B7D6"/>
+              <circle class="pulse-dot" cx="90" cy="85" r="4" fill="#12B7D6"/>
+              <circle cx="140" cy="55" r="6" fill="#0A2A4A"/>
+              <circle cx="170" cy="55" r="3.5" fill="#2F6FED"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+      <div class="tech-card reveal" style="--i:1">
+        <span class="tag">02 — Dispensing Cycle</span>
+        <h3>Intelligent 20‑Second Loop</h3>
+        <p>A precisely controlled dispensing cycle designed to minimize unnecessary water flow.</p>
+        <div class="tech-visual">
+          <div class="viz-loop">
+            <div class="ring"></div>
+            <div class="dot"></div>
+            <div class="center">20s</div>
+          </div>
+        </div>
+      </div>
+      <div class="tech-card reveal" style="--i:2">
+        <span class="tag">03 — Conservation</span>
+        <h3>Up to 60% Water Savings</h3>
+        <p>Precision dispensing helps reduce water waste at the source.</p>
+        <div class="tech-visual">
+          <div class="viz-drop"><span class="bignum">60<sup>%*</sup></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= HOW IT WORKS ================= -->
+<section class="section" id="how-it-works">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Process</span>
+      <h2 class="h2">Detect. Dispense. Learn.</h2>
+      <p class="lead">Every dispensing event moves through six precise stages — and feeds the system's predictive model.</p>
+    </div>
+    <div class="hiw-track">
+      <div class="hiw-line"><div class="hiw-line-fill" id="hiwFill"></div></div>
+      <div class="hiw-grid" id="hiwGrid">
+        <div class="hiw-step"><div class="hiw-dot">01</div><h4>Detect</h4><p>Sensors identify user interaction.</p></div>
+        <div class="hiw-step"><div class="hiw-dot">02</div><h4>Understand</h4><p>The controller processes sensor information.</p></div>
+        <div class="hiw-step"><div class="hiw-dot">03</div><h4>Dispense</h4><p>Water is released precisely.</p></div>
+        <div class="hiw-step"><div class="hiw-dot">04</div><h4>Monitor</h4><p>Flow and system conditions are tracked continuously.</p></div>
+        <div class="hiw-step"><div class="hiw-dot">05</div><h4>Stop</h4><p>The system intelligently stops dispensing.</p></div>
+        <div class="hiw-step"><div class="hiw-dot">06</div><h4>Learn</h4><p>Data feeds AI‑based monitoring and maintenance prediction.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SCROLL STORY (pinned 3D faucet) ================= -->
+<section class="story" id="story" style="--steps:4;">
+  <div class="story-sticky">
+    <div class="story-bg-label" id="storyBgLabel"><span>01</span></div>
+    <div class="story-canvas-wrap" id="storyCanvasWrap">
+      <div class="faucet-container" id="storyFaucet">
+        <svg class="faucet-svg" viewBox="0 0 500 500" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <filter id="shadowFilterStory" x="-30%" y="-30%" width="160%" height="160%">
+              <feGaussianBlur in="SourceAlpha" stdDeviation="16" />
+              <feOffset dx="-50" dy="15" />
+              <feComponentTransfer><feFuncA type="linear" slope="0.14"/></feComponentTransfer>
+              <feMerge>
+                <feMergeNode />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+            <linearGradient id="bodyGradStory" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0E1726" />
+              <stop offset="35%" stop-color="#1B2535" />
+              <stop offset="70%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+            <linearGradient id="handleGradStory" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#0F172A" />
+              <stop offset="50%" stop-color="#1E293B" />
+              <stop offset="100%" stop-color="#090D16" />
+            </linearGradient>
+          </defs>
+          <g class="faucet-cast-shadow" filter="url(#shadowFilterStory)">
+            <path d="M 330 420 L 330 250 C 330 130, 270 90, 220 90 C 170 90, 120 130, 120 250 L 120 280" fill="none" stroke="#000000" stroke-width="26" stroke-linecap="round" />
+            <path d="M 362 370 L 378 370" fill="none" stroke="#000" stroke-width="8" stroke-linecap="round" />
+            <circle cx="362" cy="374" r="11" fill="#000" />
+            <path d="M 374 330 L 374 374" fill="none" stroke="#000" stroke-width="7" stroke-linecap="round" />
+          </g>
+          <path class="countertop" d="M 0 420 L 500 420" stroke="#CBD5E1" stroke-width="6" stroke-linecap="square" />
+          <rect class="faucet-base" x="317" y="325" width="26" height="95" rx="3" fill="url(#bodyGradStory)" />
+          <path class="faucet-spout" d="M 330 325 L 330 230 C 330 120, 275 80, 220 80 C 165 80, 120 120, 120 230 L 120 265" fill="none" stroke="url(#bodyGradStory)" stroke-width="24" stroke-linecap="butt" />
+          <rect class="faucet-nozzle" x="106" y="265" width="28" height="15" rx="2" fill="url(#handleGradStory)" />
+          <ellipse class="faucet-nozzle-tip" cx="120" cy="280" rx="13" ry="4" fill="var(--aqua)" />
+          <circle class="faucet-handle-hub" cx="343" cy="375" r="10" fill="url(#handleGradStory)" />
+          <rect class="faucet-handle-stem" x="348" y="371" width="12" height="8" rx="1" fill="url(#handleGradStory)" />
+          <g class="faucet-lever-group">
+            <rect class="faucet-lever" x="357" y="330" width="6" height="48" rx="2.5" fill="url(#bodyGradStory)" />
+          </g>
+          <circle class="faucet-sensor" cx="318" cy="280" r="4.5" fill="var(--blue)" />
+          <circle class="faucet-sensor-halo" cx="318" cy="280" r="8" fill="none" stroke="var(--aqua)" stroke-width="1.5" opacity="0.6" />
+          <g class="faucet-water-stream-group">
+            <path class="faucet-water-stream" d="M 120 282 L 120 420" stroke="var(--aqua)" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" />
+            <path class="water-splash" d="M 105 420 C 110 415, 115 418, 120 420 C 125 418, 130 415, 135 420" fill="none" stroke="var(--aqua)" stroke-width="2.5" stroke-linecap="round" />
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="story-panel side-left" data-step="0">
+      <span class="eyebrow">01 · Predictive Maintenance</span>
+      <h2 class="h2">Maintenance before malfunction.</h2>
+      <p class="lead">AquaAI uses AI and sensor data to predict potential dispenser problems before they become failures — so service happens on schedule, not after a breakdown.</p>
+      <div class="story-chip-row">
+        <span class="step">Sensors</span><span class="arrow">→</span>
+        <span class="step">AI Analysis</span><span class="arrow">→</span>
+        <span class="step">Prediction</span><span class="arrow">→</span>
+        <span class="step">Maintenance</span>
+      </div>
+      <div class="story-stat-row">
+        <div><span class="v good">98%</span><span class="l">System Health</span></div>
+        <div><span class="v aqua">Optimal</span><span class="l">Flow Performance</span></div>
+        <div><span class="v good">Stable</span><span class="l">AI Prediction</span></div>
+      </div>
+    </div>
+
+    <div class="story-panel side-right" data-step="1">
+      <span class="eyebrow">02 · Dispensing Cycle</span>
+      <h2 class="h2">20 seconds. Precisely controlled.</h2>
+      <p class="lead">The system intelligently manages the dispensing process within an approximately 20‑second operating loop, helping prevent unnecessary water flow.</p>
+      <ul class="loop-list light">
+        <li><span class="k">01</span><span><b>Detect</b> — presence is recognized instantly.</span></li>
+        <li><span class="k">02</span><span><b>Dispense</b> — water is released on demand.</span></li>
+        <li><span class="k">03</span><span><b>Monitor</b> — flow is measured in real time.</span></li>
+        <li><span class="k">04</span><span><b>Stop</b> — dispensing ends the moment it should.</span></li>
+        <li><span class="k">05</span><span><b>Save</b> — every avoided drop is logged.</span></li>
+      </ul>
+    </div>
+
+    <div class="story-panel side-left" data-step="2">
+      <span class="eyebrow">03 · Conservation</span>
+      <h2 class="h2">Save water. Automatically.</h2>
+      <p class="lead">Our intelligent dispensing technology can save up to 60% of water compared with conventional, uncontrolled dispensing.</p>
+      <div class="story-savings-num">60<sup>%*</sup></div>
+      <p class="story-disclaimer">*Actual savings may vary depending on usage patterns, installation conditions and operating environment.</p>
+    </div>
+
+    <div class="story-panel side-right" data-step="3">
+      <span class="eyebrow">04 · Product</span>
+      <h2 class="h2">Meet the AquaAI Faucet.</h2>
+      <p class="lead">A custom‑engineered outlet — designed in‑house, built to sense, save and last.</p>
+      <ul class="story-feature-list">
+        <li><span class="dot"></span>Smart Sensor</li>
+        <li><span class="dot"></span>Precision Outlet</li>
+        <li><span class="dot"></span>Intelligent Flow Control</li>
+      </ul>
+    </div>
+
+    <div class="story-progress" id="storyProgress">
+      <span data-i="0"></span><span data-i="1"></span><span data-i="2"></span><span data-i="3"></span>
+    </div>
+    <div class="story-scroll-hint"><div class="l"></div>Keep scrolling</div>
+  </div>
+</section>
+
+<!-- ================= DEPLOYMENT ================= -->
+<section class="section" id="deployment">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Deployment</span>
+      <h2 class="h2">Built for places where every drop matters.</h2>
+      <p class="lead">AquaAI is designed for high‑footfall environments, with support for deployment across multiple dispensing points on a single network.</p>
+    </div>
+    <div class="deploy-grid stagger">
+      <div class="deploy-card reveal" style="--i:0"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V9l8-5 8 5v12M4 21h16M9 21v-6h6v6"/></svg></div><h4>Colleges</h4><p>Reliable, always‑on dispensing across campus buildings and halls.</p></div>
+      <div class="deploy-card reveal" style="--i:1"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V4h9v17M13 21v-9h7v9M4 21h16M7 8h2M7 12h2"/></svg></div><h4>Corporate Campuses</h4><p>Centralized monitoring across office floors and buildings.</p></div>
+      <div class="deploy-card reveal" style="--i:2"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3v6M9 6h6M4 21h16M6 21V10l6-4 6 4v11"/></svg></div><h4>Hospitals</h4><p>Consistent, hygienic access in high‑demand healthcare settings.</p></div>
+      <div class="deploy-card reveal" style="--i:3"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V9l6-4 6 4v12M15 21V13l6 3v5M9 9h.01M9 13h.01M9 17h.01"/></svg></div><h4>Industrial Facilities</h4><p>Durable dispensing built for demanding operating environments.</p></div>
+      <div class="deploy-card reveal" style="--i:4"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 21V7l9-4 9 4v14M3 21h18M9 21v-5h6v5"/></svg></div><h4>Hotels</h4><p>Premium guest experience with a low‑maintenance footprint.</p></div>
+      <div class="deploy-card reveal" style="--i:5"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 21V11l8-7 8 7v10M4 21h16M10 21v-7h4v7"/></svg></div><h4>Public Institutions</h4><p>Scalable coverage for civic buildings and shared public spaces.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= MONITORING ================= -->
+<section class="section" id="monitoring" style="background:var(--bg-soft);">
+  <div class="wrap mon-wrap">
+    <div class="mon-panel reveal-scale">
+      <div class="mon-head"><h4>AquaAI Network</h4><span class="online"><span class="d"></span>24 Dispensers Online</span></div>
+      <div class="mon-stats">
+        <div class="mon-stat"><div class="l">System Health</div><div class="v" data-count="97.8" data-suffix="%">0%</div></div>
+        <div class="mon-stat"><div class="l">Water Consumption</div><div class="v">↓ <span data-count="32" data-suffix="%">0%</span></div></div>
+        <div class="mon-stat"><div class="l">Maintenance Alerts</div><div class="v" data-count="2" data-suffix="">0</div></div>
+        <div class="mon-stat"><div class="l">Active Units</div><div class="v">24/24</div></div>
+      </div>
+      <div class="mon-map" id="monMap"></div>
+    </div>
+    <div class="mon-copy reveal">
+      <span class="eyebrow">Smart Monitoring</span>
+      <h2 class="h2">One network. Every dispenser.</h2>
+      <p class="lead">A centralized view across a full deployment — live health, consumption trends and maintenance flags, updated continuously.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SUSTAINABILITY ================= -->
+<section class="section" id="sustainability">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Sustainability</span>
+      <h2 class="h2">Technology that respects every drop.</h2>
+    </div>
+    <div class="sus-grid stagger">
+      <div class="sus-card reveal" style="--i:0">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3s7 7.5 7 12.5A7 7 0 015 15.5C5 10.5 12 3 12 3z"/></svg></div>
+        <h4>Less Waste</h4>
+        <p>Precision control reduces water lost to over‑dispensing at the source.</p>
+      </div>
+      <div class="sus-card reveal" style="--i:1">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l2.5 5 5.5.8-4 3.9.9 5.5-4.9-2.6-4.9 2.6.9-5.5-4-3.9 5.5-.8z"/></svg></div>
+        <h4>Smarter Maintenance</h4>
+        <p>Predictive servicing extends equipment life and avoids unplanned downtime.</p>
+      </div>
+      <div class="sus-card reveal" style="--i:2">
+        <div class="icwrap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 12a8 8 0 0116 0M4 12a8 8 0 008 8M4 12a8 8 0 018-8M12 4v16"/></svg></div>
+        <h4>Efficient Dispensing</h4>
+        <p>Every cycle is measured, so nothing flows longer than it needs to.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ABOUT ================= -->
+<section class="section" id="about" style="background:var(--bg-soft);">
+  <div class="wrap about-wrap">
+    <div class="about-figure reveal-scale"><div class="ring r1"></div><div class="ring r2"></div></div>
+    <div class="about-copy reveal">
+      <span class="eyebrow">About AquaAI</span>
+      <h2 class="h2">Building smarter water infrastructure.</h2>
+      <p class="lead">AquaAI is focused on combining intelligent automation, connected sensing and AI‑driven insights to make water dispensing more efficient, reliable and sustainable.</p>
+      <div class="about-stats">
+        <div><span class="v">3</span><span class="l">Core technologies</span></div>
+        <div><span class="v">6</span><span class="l">Stage dispensing process</span></div>
+        <div><span class="v">20s</span><span class="l">Precision loop</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CONTACT ================= -->
+<section class="section" id="contact" style="padding-top:0;">
+  <div class="contact reveal-scale">
+    <div class="contact-top">
+      <span class="eyebrow">Get In Touch</span>
+      <h2 class="h2" style="margin-top:16px;">Ready to make every drop smarter?</h2>
+      <p class="lead">Let's build a more intelligent water infrastructure together.</p>
+      <div style="display:flex; gap:16px; flex-wrap:wrap;">
+        <a href="#contact-form" class="btn btn-primary">Talk to AquaAI</a>
+        <a href="#technology" class="btn btn-ghost">Explore the Technology</a>
+      </div>
+    </div>
+    <form class="contact-grid" id="contact-form" novalidate>
+      <div class="field" data-field="name">
+        <label for="f-name">Name</label>
+        <input id="f-name" name="name" type="text" placeholder="Your full name" autocomplete="name" required />
+        <span class="errmsg"></span>
+      </div>
+      <div class="field" data-field="org">
+        <label for="f-org">Organization</label>
+        <input id="f-org" name="org" type="text" placeholder="College, company or institution" autocomplete="organization" required />
+        <span class="errmsg"></span>
+      </div>
+      <div class="field" data-field="email">
+        <label for="f-email">Email</label>
+        <input id="f-email" name="email" type="email" placeholder="you@organization.com" autocomplete="email" required />
+        <span class="errmsg"></span>
+      </div>
+      <div class="field" data-field="phone">
+        <label for="f-phone">Phone</label>
+        <input id="f-phone" name="phone" type="tel" placeholder="+1 (555) 000‑0000" autocomplete="tel" required />
+        <span class="errmsg"></span>
+      </div>
+      <div class="field full" data-field="message">
+        <label for="f-message">Message</label>
+        <textarea id="f-message" name="message" rows="4" placeholder="Tell us about your deployment" required></textarea>
+        <span class="errmsg"></span>
+      </div>
+      <div class="contact-submit">
+        <button type="submit" class="btn btn-primary">Send Message <span class="btn-arrow">→</span></button>
+        <span class="form-status" id="formStatus">Message sent — we'll be in touch shortly.</span>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a href="#home" class="logo"><span class="logo-mark"></span>AquaAI</a>
+        <p>Every Drop Intelligently Saved.</p>
+      </div>
+      <div class="foot-links">
+        <div class="foot-col">
+          <h5>Site</h5>
+          <a href="#technology">Technology</a>
+          <a href="#how-it-works">How It Works</a>
+          <a href="#sustainability">Sustainability</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 AquaAI. All rights reserved.</span>
+      <span>Designed &amp; engineered for intelligent water infrastructure.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ============ LOADER ============ */
+  var loaderFill = document.getElementById('loaderFill');
+  var loaderPct = document.getElementById('loaderPct');
+  var loader = document.getElementById('loader');
+  var pct = 0;
+  var loadTimer = setInterval(function(){
+    pct += Math.random()*18;
+    if(pct >= 100){ pct = 100; clearInterval(loadTimer); }
+    loaderFill.style.width = pct + '%';
+    loaderPct.textContent = 'Loading system — ' + Math.floor(pct) + '%';
+    if(pct >= 100){
+      setTimeout(function(){
+        loader.classList.add('hide');
+        document.body.style.overflow = '';
+        document.documentElement.classList.add('loaded');
+      }, 320);
+    }
+  }, 160);
+  document.body.style.overflow = 'hidden';
+  setTimeout(function(){ document.body.style.overflow = ''; }, 2400);
+
+  /* ============ CUSTOM CURSOR ============ */
+  var cursorDot = document.getElementById('cursorDot');
+  var hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  if(hasFinePointer){
+    window.addEventListener('mousemove', function(e){
+      cursorDot.style.left = e.clientX + 'px';
+      cursorDot.style.top = e.clientY + 'px';
+      cursorDot.classList.add('show');
+    }, {passive:true});
+    window.addEventListener('mouseleave', function(){ cursorDot.classList.remove('show'); });
+  }
+
+  /* ============ NAVBAR ============ */
+  var nav = document.getElementById('siteNav');
+  function onScroll(){
+    if(window.scrollY > 30) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var burger = document.getElementById('burger');
+  var mobileMenu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    burger.classList.toggle('open');
+    mobileMenu.classList.toggle('open');
+  });
+  mobileMenu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){ burger.classList.remove('open'); mobileMenu.classList.remove('open'); });
+  });
+
+  /* Active nav link tracking */
+  var navLinks = document.querySelectorAll('#navLinks a');
+  var sections = Array.prototype.slice.call(document.querySelectorAll('section[id]'));
+  var navObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var id = entry.target.id;
+        navLinks.forEach(function(l){
+          l.classList.toggle('active', l.dataset.nav === id);
+        });
+      }
+    });
+  }, {rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){ navObserver.observe(s); });
+
+  /* ============ SCROLL REVEAL ============ */
+  var revealEls = document.querySelectorAll('.reveal, .reveal-scale');
+  var revealObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.16});
+  revealEls.forEach(function(el){ revealObserver.observe(el); });
+
+  /* ============ HOW IT WORKS progress + step activation ============ */
+  var hiwTrack = document.querySelector('.hiw-track');
+  var hiwFill = document.getElementById('hiwFill');
+  var hiwSteps = document.querySelectorAll('.hiw-step');
+  function updateHiw(){
+    var rect = hiwTrack.getBoundingClientRect();
+    var vh = window.innerHeight;
+    var progress = (vh*0.8 - rect.top) / rect.height;
+    progress = Math.max(0, Math.min(1, progress));
+    hiwFill.style.width = (progress*100) + '%';
+    var activeCount = Math.round(progress * hiwSteps.length);
+    hiwSteps.forEach(function(step, i){ step.classList.toggle('in', i < activeCount); });
+  }
+  window.addEventListener('scroll', updateHiw, {passive:true});
+  window.addEventListener('resize', updateHiw);
+  updateHiw();
+
+  /* ============ Shared counter helper ============ */
+  function animateCount(el, target, suffix, duration){
+    var start = 0; var startTime = null;
+    function step(ts){
+      if(!startTime) startTime = ts;
+      var p = Math.min(1, (ts-startTime)/duration);
+      var eased = 1 - Math.pow(1-p, 3);
+      var val = (start + (target-start)*eased);
+      el.textContent = (target % 1 === 0 ? Math.floor(val) : val.toFixed(1)) + (suffix||'');
+      if(p < 1) requestAnimationFrame(step);
+      else el.textContent = target + (suffix||'');
+    }
+    requestAnimationFrame(step);
+  }
+
+  /* generic data-count counters (monitoring section) */
+  var counters = document.querySelectorAll('[data-count]');
+  var counterObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(entry){
+      if(entry.isIntersecting){
+        var el = entry.target;
+        var target = parseFloat(el.dataset.count);
+        var suffix = el.dataset.suffix || '';
+        animateCount(el, target, suffix, 1300);
+        counterObserver.unobserve(el);
+      }
+    });
+  }, {threshold:0.5});
+  counters.forEach(function(c){ counterObserver.observe(c); });
+
+  /* monitoring dot grid */
+  var monMap = document.getElementById('monMap');
+  if(monMap){
+    var total = 36;
+    for(var i=0;i<total;i++){
+      var d = document.createElement('div');
+      d.className = 'u';
+      monMap.appendChild(d);
+    }
+    var monObserver = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          var cells = monMap.querySelectorAll('.u');
+          cells.forEach(function(cell, idx){
+            setTimeout(function(){
+              cell.classList.add('on');
+              if(idx === 7 || idx === 22) cell.classList.add('alert');
+            }, idx*22);
+          });
+          monObserver.unobserve(monMap);
+        }
+      });
+    }, {threshold:0.3});
+    monObserver.observe(monMap);
+  }
+
+  /* ============ CONTACT FORM VALIDATION ============ */
+  var form = document.getElementById('contact-form');
+  var formStatus = document.getElementById('formStatus');
+  var emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var valid = true;
+    var fields = form.querySelectorAll('.field');
+    fields.forEach(function(field){
+      var input = field.querySelector('input, textarea');
+      var errEl = field.querySelector('.errmsg');
+      var val = input.value.trim();
+      var msg = '';
+      if(!val){ msg = 'This field is required.'; }
+      else if(input.type === 'email' && !emailRe.test(val)){ msg = 'Enter a valid email address.'; }
+      else if(input.type === 'tel' && val.replace(/[^0-9]/g,'').length < 7){ msg = 'Enter a valid phone number.'; }
+      if(msg){ field.classList.add('error'); errEl.textContent = msg; valid = false; }
+      else{ field.classList.remove('error'); errEl.textContent = ''; }
+    });
+    if(valid){
+      formStatus.classList.add('show');
+      form.reset();
+      setTimeout(function(){ formStatus.classList.remove('show'); }, 5000);
+    }
+  });
+
+  /* ============ SVG FAUCET INTERACTION (HERO) ============ */
+  var heroFaucet = document.getElementById('heroFaucet');
+  var heroWrap = document.getElementById('heroCanvasWrap');
+  var dragHint = document.getElementById('heroInteractionHint');
+  var isDispensing = false;
+  var dispensingTimeout = null;
+
+  // Click-to-dispense function
+  function triggerDispense() {
+    if (isDispensing) return;
+    isDispensing = true;
+    console.log("Dispensing triggered!");
+    
+    if (heroFaucet) {
+      heroFaucet.classList.add('dispensing');
+    }
+    if (dragHint) {
+      dragHint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:14px; height:14px; display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg> Dispensing...';
+    }
+    
+    var valEl = document.querySelector('.fc-2 .val');
+    var originalVal = valEl ? valEl.innerHTML : '';
+    var interval = null;
+    
+    if (valEl) {
+      var count = 60;
+      interval = setInterval(function(){
+        if (count < 85) {
+          count += Math.random() * 1.5;
+          valEl.innerHTML = Math.floor(count) + '% <small>active</small>';
+        } else {
+          clearInterval(interval);
+        }
+      }, 100);
+    }
+
+    dispensingTimeout = setTimeout(function() {
+      if (heroFaucet) {
+        heroFaucet.classList.remove('dispensing');
+      }
+      isDispensing = false;
+      if (interval) clearInterval(interval);
+      if (valEl) valEl.innerHTML = originalVal;
+      if (dragHint) {
+        dragHint.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" style="width:14px; height:14px; display:inline-block; vertical-align:middle; margin-right:4px;"><path d="M12 22a7 7 0 0 0 7-7c0-4.3-7-11-7-11S5 10.7 5 15a7 7 0 0 0 7 7z"/></svg> Click to dispense';
+      }
+    }, 3000);
+  }
+
+  if (heroWrap) {
+    heroWrap.addEventListener('click', triggerDispense);
+  }
+  if (heroFaucet) {
+    heroFaucet.addEventListener('click', triggerDispense);
+  }
+
+  // Mouse Parallax for Hero Faucet
+  window.addEventListener('mousemove', function(e) {
+    if (!heroFaucet || !heroWrap) return;
+    
+    var rect = heroWrap.getBoundingClientRect();
+    var midX = rect.left + rect.width / 2;
+    var midY = rect.top + rect.height / 2;
+    
+    var nx = (e.clientX - midX) / (window.innerWidth / 2);
+    var ny = (e.clientY - midY) / (window.innerHeight / 2);
+    
+    nx = Math.max(-1, Math.min(1, nx));
+    ny = Math.max(-1, Math.min(1, ny));
+    
+    var rx = ny * -16; // tilt up/down
+    var ry = nx * 22;  // turn left/right
+    
+    var svgWrap = heroFaucet.querySelector('.faucet-svg-wrap');
+    var shadow = heroFaucet.querySelector('.faucet-cast-shadow');
+    
+    if (svgWrap) {
+      svgWrap.style.transform = 'rotateY(' + ry + 'deg) rotateX(' + rx + 'deg)';
+    }
+    if (shadow) {
+      var sx = nx * -28;
+      var sy = ny * 8;
+      shadow.style.transform = 'translate(' + sx + 'px, ' + sy + 'px)';
+    }
+  }, { passive: true });
+
+  /* ============ SCROLL STORY: pinned faucet driven by scroll progress ============ */
+  var storyEl = document.getElementById('story');
+  var storyFaucet = document.getElementById('storyFaucet');
+
+  var storyKeyframes = [
+    { posX: -170, posY: -10, scale: 1.05, posYMobile: -45 },  /* Step 0: Predictive maintenance */
+    { posX: 170, posY: -10, scale: 1.0, posYMobile: -45 },   /* Step 1: 20s loop */
+    { posX: -150, posY: 10, scale: 0.9, posYMobile: -65 },   /* Step 2: Water savings */
+    { posX: 0, posY: 20, scale: 1.35, posYMobile: -20 }     /* Step 3: Detail view */
+  ];
+
+  function lerp(a, b, p) {
+    return a + (b - a) * p;
+  }
+
+  function currentFrame(p) {
+    var steps = storyKeyframes.length - 1;
+    var f = p * steps;
+    var i = Math.min(steps - 1, Math.floor(f));
+    var localP = f - i;
+    var a = storyKeyframes[i];
+    var b = storyKeyframes[i + 1];
+
+    var isMobile = window.innerWidth <= 900;
+    var posX_A = isMobile ? 0 : a.posX;
+    var posX_B = isMobile ? 0 : b.posX;
+    var posY_A = isMobile ? (a.posYMobile || a.posY) : a.posY;
+    var posY_B = isMobile ? (b.posYMobile || b.posY) : b.posY;
+
+    return {
+      posX: lerp(posX_A, posX_B, localP),
+      posY: lerp(posY_A, posY_B, localP),
+      scale: lerp(a.scale, b.scale, localP)
+    };
+  }
+
+  var displayProgress = 0;
+  var targetProgress = 0;
+  var lastStoryStep = -1;
+
+  var storyPanels = document.querySelectorAll('.story-panel');
+  var storyDots = document.querySelectorAll('.story-progress span');
+  var storyBgLabel = document.getElementById('storyBgLabel').querySelector('span');
+  var storyLabels = ['01', '02', '03', '04'];
+
+  function updateStoryAnimationLoop() {
+    displayProgress += (targetProgress - displayProgress) * 0.12;
+    
+    if (storyFaucet) {
+      var f = currentFrame(displayProgress);
+      storyFaucet.style.setProperty('--f-x', f.posX + 'px');
+      storyFaucet.style.setProperty('--f-y', f.posY + 'px');
+      storyFaucet.style.setProperty('--f-scale', f.scale);
+      
+      var shadow = storyFaucet.querySelector('.faucet-cast-shadow');
+      if (shadow) {
+        var shX = (f.posX / 10) * -1.5;
+        shadow.style.transform = 'translateX(' + shX + 'px)';
+      }
+    }
+    
+    requestAnimationFrame(updateStoryAnimationLoop);
+  }
+  updateStoryAnimationLoop();
+
+  function updateStory() {
+    if (!storyEl) return;
+    var rect = storyEl.getBoundingClientRect();
+    var total = storyEl.offsetHeight - window.innerHeight;
+    var scrolled = -rect.top;
+    var progress = total > 0 ? scrolled / total : 0;
+    progress = Math.max(0, Math.min(1, progress));
+
+    targetProgress = progress;
+
+    var steps = storyPanels.length;
+    var stepFloat = progress * (steps - 1);
+    var step = Math.round(stepFloat);
+    step = Math.max(0, Math.min(steps - 1, step));
+
+    if (step !== lastStoryStep) {
+      lastStoryStep = step;
+      
+      storyPanels.forEach(function(p) {
+        p.classList.toggle('active', parseInt(p.dataset.step, 10) === step);
+      });
+      
+      storyDots.forEach(function(d) {
+        d.classList.toggle('active', parseInt(d.dataset.i, 10) === step);
+      });
+      
+      storyBgLabel.textContent = storyLabels[step];
+      
+      if (storyFaucet) {
+        storyFaucet.classList.remove('step-0', 'step-1', 'step-2', 'step-3', 'dispensing');
+        storyFaucet.classList.add('step-' + step);
+        
+        if (step === 1) {
+          storyFaucet.classList.add('dispensing');
+        }
+      }
+    }
+
+    var inView = rect.top < window.innerHeight && rect.bottom > 0;
+    storyEl.classList.toggle('at-end', progress > 0.94);
+    if (inView && lastStoryStep === -1) {
+      lastStoryStep = 0;
+      storyPanels[0].classList.add('active');
+      storyDots[0].classList.add('active');
+      if (storyFaucet) storyFaucet.classList.add('step-0');
+    }
+  }
+
+  window.addEventListener('scroll', updateStory, { passive: true });
+  window.addEventListener('resize', function() {
+    updateStory();
+  });
+  updateStory();
+
+})();
+</script>
+</body>
+</html>
